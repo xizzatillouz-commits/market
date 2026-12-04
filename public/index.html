@@ -86,26 +86,27 @@ input.f,textarea{width:100%;padding:13px 14px;border:1px solid var(--ln);border-
 .shb::before{content:'';display:block;width:42px;height:4px;border-radius:2px;background:var(--ln);margin:4px auto 14px}.sht{font-size:20px;font-weight:800;margin:0 0 8px}.shl,.adl{display:flex;flex-direction:column}
 .shi,.shr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;border-bottom:1px solid var(--ln);font-weight:600;font-size:16px;text-align:left;width:100%}.shi em{font-style:normal;color:var(--mut);font-size:14px}.shr span{color:var(--mut);font-weight:500}.shr b{font-weight:800}
 .dsi{width:100%;height:min(340px,42vh);border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--ln);display:grid;place-items:center}.dsi img{width:100%;height:100%;object-fit:contain;display:block}.dsn{font-size:22px;line-height:1.25;margin:14px 0 4px}.dsp{font-size:15px;color:var(--mut);margin:0 0 6px}.dsp b{color:var(--tx);font-size:20px}.dsd{margin:0 0 14px;color:var(--mut);font-size:14px;line-height:1.55}.dsb{margin-top:8px}@media(min-width:700px){.sheet{align-items:center}.shb{border-radius:22px;padding-bottom:20px}}
-.ft{margin-top:clamp(24px,5vw,56px)}
-.ft-shell{background:#fff;border:1px solid var(--ln);border-radius:16px;overflow:hidden}
-.ft-main{padding:clamp(16px,3vw,32px)}
-.ft-brand{display:flex;align-items:center;gap:12px;min-width:0}
-.ft-brand img{display:block;width:auto;height:44px;max-width:min(32vw,140px);object-fit:contain;flex:none}
+.ft{margin-top:28px;background:#fff;border-top:1px solid var(--ln)}
+.ft-layout{display:grid;gap:16px;padding-block:18px 20px}
+.ft-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.ft-brand img{display:block;width:auto;height:34px;max-width:min(28vw,112px);object-fit:contain;flex:none}
 .ft-brand img[hidden]{display:none}
-.ft-name{margin:0;color:var(--tx);font-size:clamp(19px,3vw,26px);font-weight:800;line-height:1.18;letter-spacing:-.025em;overflow-wrap:anywhere}
-.ft-description{margin:4px 0 0;color:#505a53;font-size:13px;line-height:1.4}
-.ft-info{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--ln)}
-.ft-info h3{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12px;font-weight:800;color:#505a53}
-.ft-info h3 svg{width:16px;height:16px;flex:none;color:var(--gd)}
-.ft-info p{margin:0;color:var(--tx);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.ft-hours{font-variant-numeric:tabular-nums;font-weight:750}
-.ft-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px}
+.ft-name{margin:0;color:var(--tx);font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.025em;overflow-wrap:anywhere}
+.ft-description{margin:2px 0 0;color:#505a53;font-size:12px;line-height:1.4}
+.ft-details{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px;margin:0;padding-top:12px;border-top:1px solid var(--ln)}
+.ft-details dt{margin:0 0 3px;color:#505a53;font-size:12px;font-weight:650}
+.ft-details dd{margin:0;color:var(--tx);font-size:13px;font-weight:650;line-height:1.45;overflow-wrap:anywhere}
+.ft-hours{font-variant-numeric:tabular-nums}
+.ft-links{display:flex;flex-wrap:wrap;gap:0 18px}
 .ft-links[hidden]{display:none}
 .ft-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--gd);font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .ft-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.ft-copy{margin:0;border-top:1px solid var(--ln);background:var(--bg);padding:10px clamp(16px,3vw,32px);font-size:12px;color:#505a53;overflow-wrap:anywhere}
-@media(max-width:350px){.ft-info{gap:10px}.ft-info h3{font-size:11px}}
-@media(min-width:800px){.ft-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:8px 32px}.ft-info{margin:0;padding:0;border:0}.ft-links{grid-column:2;margin-top:0}}
+@media(min-width:800px){
+  .ft{margin-top:48px}
+  .ft-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px 40px;padding-block:24px}
+  .ft-details{padding:0;border:0}
+  .ft-links{grid-column:2}
+}
 .ax{position:fixed;inset:0;z-index:95;background:var(--bg);overflow-y:auto;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 .axh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px 20px;background:#fff;border-bottom:1px solid var(--ln)}.axh b{font-size:17px}.axh button{width:38px;height:38px;border-radius:50%;background:var(--gl);display:grid;place-items:center}.axh svg{width:16px;height:16px}
 .axb{max-width:520px;margin:0 auto;padding:22px 18px 0}.axu{display:flex;align-items:center;gap:14px;padding-bottom:20px}.axu .av{width:56px;height:56px;border-radius:50%;background:var(--gl);color:var(--g);display:grid;place-items:center;font-size:22px;font-weight:800;flex:none}.axu b{display:block;font-size:20px;line-height:1.2}.axu small{color:var(--mut)}
@@ -405,20 +406,20 @@ body > .hd{display:none}
 <section class="fb" id="find"><div class="sr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Mahsulotlar va toifalarni qidirish" autocomplete="off"></div><div class="cats" id="cats"></div></section>
 <section id="menu"><h2 class="sh">Kategoriyalar</h2><div id="sections"><div class="sk"></div><div class="sk"></div></div></section>
 </main>
-<footer class="ft w" id="contact">
-  <div class="ft-shell">
-    <div class="ft-main">
-      <div class="ft-brand">
-        <img id="footer-logo" src="/logo.png" alt="" width="600" height="163">
-        <div><h2 class="ft-name" id="footer-name">Sevimli Market</h2><p class="ft-description">Optom oziq-ovqat do&#699;koni</p></div>
+<footer class="ft" id="contact">
+  <div class="w ft-layout">
+    <div class="ft-brand">
+      <img id="footer-logo" src="/logo.png" alt="" width="600" height="163">
+      <div>
+        <h2 class="ft-name" id="footer-name">Sevimli Market</h2>
+        <p class="ft-description">Optom oziq-ovqat do&#699;koni</p>
       </div>
-      <div class="ft-info">
-        <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>Manzil</h3><p id="ctc"></p></div>
-        <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ish vaqti</h3><p class="ft-hours" id="hrs"></p></div>
-      </div>
-      <div class="ft-links" id="footer-links" hidden></div>
     </div>
-    <p class="ft-copy" id="shop-copyright">&copy; Sevimli Market</p>
+    <dl class="ft-details">
+      <div><dt>Manzil</dt><dd id="ctc"></dd></div>
+      <div><dt>Ish vaqti</dt><dd class="ft-hours" id="hrs"></dd></div>
+    </dl>
+    <div class="ft-links" id="footer-links" hidden></div>
   </div>
 </footer>
 <div class="mp" id="mp" hidden><div id="mmap"></div><svg class="pin" id="pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="#55801a" stroke="#fff" stroke-width="1.2"/><circle cx="12" cy="10" r="2.8" fill="#fff"/></svg><div class="pinsh"></div>
@@ -466,7 +467,6 @@ footerLogo.addEventListener('error',()=>{footerLogo.hidden=true});
 if(!defaultBrand){
   document.title=shopName;
   document.querySelector('meta[name="description"]').content=shopName;
-  document.getElementById('shop-copyright').textContent='\u00a9 '+shopName;
 }
 for(const logo of document.querySelectorAll('[data-brand-logo]')){
   if(CFG.brandLogo)logo.src=CFG.brandLogo;
