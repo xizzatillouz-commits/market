@@ -318,7 +318,7 @@ const slV=()=>H('Saytning eng tepasidagi katta bannerlar: aksiya va yangiliklar 
 const setV=()=>{const g=D.tg,s=D.settings||{},ok=(c,t)=>`<span class="bd ${c?'s3':'bad'}">${t}</span>`;return `${H('Saytdagi telefon raqami, manzil va ish vaqtini shu yerda oʻzgartirasiz. Oʻzgartirgach «Saqlash» ni bosing.')}
 <div class="box"><b>Dizayn va brend</b><div class="f" style="margin-top:10px">
 <label class="l">Do&#699;kon nomi<input data-p="settings.brandName" maxlength="80" value="${esc(s.brandName)}"></label>
-<label class="l">Shablon<select data-p="settings.theme"><option value="classic" ${s.theme==='classic'?'selected':''}>Klassik</option><option value="retail" ${s.theme==='retail'?'selected':''}>Chakana &#8212; yirik mahsulot rasmlari</option></select></label>
+<label class="l">Shablon<select data-p="settings.theme"><option value="classic" ${s.theme==='classic'?'selected':''}>Klassik</option><option value="retail" ${s.theme==='retail'?'selected':''}>Chakana &#8212; yirik mahsulot rasmlari</option><option value="compact" ${s.theme==='compact'?'selected':''}>Ixcham &#8212; ro&#699;yxat</option><option value="boutique" ${s.theme==='boutique'?'selected':''}>Vitrina &#8212; och ranglar va yirik kartalar</option></select></label>
 <label class="l">Brend rangi (masalan #335588)<input data-p="settings.brandColor" maxlength="7" value="${esc(s.brandColor)}" placeholder="Shablon rangi"></label>
 <div>${s.brandLogo?'<img alt="Logo" style="max-width:160px;max-height:60px" src="'+esc(s.brandLogo)+'"> ':''}<button class="btn" data-a="img" data-p="settings.brandLogo">Logo yuklash</button> <button class="btn" data-a="clearlogo">Logoni olib tashlash</button></div>
 <div><button class="btn p" data-a="setsave">Saqlash</button></div></div></div>

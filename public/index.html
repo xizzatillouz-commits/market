@@ -328,6 +328,21 @@ main.w{padding-left:0;padding-right:0}
 @media(min-width:750px){[data-theme="retail"] .gr{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 .shop-name{font-size:clamp(1rem,3vw,1.6rem);font-weight:800;overflow-wrap:anywhere}
 .lg img[data-brand-logo],.ft img[data-brand-logo]{object-fit:contain}
+
+body > .hd{display:none}
+:root[data-theme="compact"]{--g:#23586a;--gd:#163b48;--gl:#e0eff3;--bg:#f3f7f8;--ln:#d8e5ea}
+[data-theme="compact"] :is(.gr,.rw){display:grid;grid-template-columns:1fr;gap:8px}
+[data-theme="compact"] .ra{display:none}
+[data-theme="compact"] :is(.gr,.rw) .pc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:8px}
+[data-theme="compact"] :is(.gr,.rw) .pi{grid-row:1 / span 4}
+@media(min-width:750px){[data-theme="compact"] :is(.gr,.rw){grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root[data-theme="boutique"]{--g:#824954;--gd:#63343e;--gl:#f6e9eb;--bg:#fbf6f1;--ln:#eddfd7}
+[data-theme="boutique"] .gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+[data-theme="boutique"] .rw>.pc{flex-basis:clamp(150px,43vw,225px)}
+[data-theme="boutique"] .pc{background:#fff;border:1px solid var(--ln);border-radius:24px;padding:8px}
+[data-theme="boutique"] .pi{aspect-ratio:4/5;border-radius:18px}
+@media(min-width:750px){[data-theme="boutique"] .gr{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mp .maplibregl-ctrl-bottom-right{bottom:var(--sh,230px)}
 </style>
 </head>
 <body>
@@ -369,7 +384,7 @@ main.w{padding-left:0;padding-right:0}
 <div class="ax" id="ax" hidden><div class="axh"><b>Profil</b><button id="axx" aria-label="Yopish">×</button></div><div class="axb" id="axb"></div></div>
 <script>
 /* ====== Shu yerni oʻzingiznikiga almashtiring ====== */
-const CFG={phone:'',address:'Andijon viloyati, Poytugʻ',hours:'08:00 – 22:00',lat:40.892109,lng:72.252442,delFirst:5000,delKm:2500,delOn:1,minOn:0,minSum:0,yandexKey:'',maptilerKey:'',telegram:'',instagram:''};
+const CFG={phone:'',address:'Andijon viloyati, Poytugʻ',hours:'08:00 – 22:00',lat:40.892109,lng:72.252442,delFirst:5000,delKm:2500,delOn:1,minOn:0,minSum:0,yandexKey:'',telegram:'',instagram:''};
 /*DATA*/
 /*SETTINGS*/
 const shopName=CFG.brandName||'Sevimli Market';
@@ -502,7 +517,7 @@ function closeAll(){
 }
 window.addEventListener('popstate',()=>{if(popping){popping=false;return}if(pages.length)closeTop(true)});
 window.addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;syncFab()})}},{passive:true});
-const setHH=()=>document.documentElement.style.setProperty('--hh',(document.querySelector('.hd').offsetHeight||64)+'px');setHH();addEventListener('resize',()=>{setHH();document.documentElement.style.setProperty('--dockh',$('dock').hidden?'0px':$('dock').offsetHeight+'px')});
+const setHH=()=>document.documentElement.style.setProperty('--hh',(document.querySelector('.hd').offsetHeight)+'px');setHH();addEventListener('resize',()=>{setHH();document.documentElement.style.setProperty('--dockh',$('dock').hidden?'0px':$('dock').offsetHeight+'px')});
 function openCat(i){
   const g=GR[+i];if(!g)return;$('cattl').textContent=g.n;const multi=g.cats.length>1;
   $('catch').hidden=!multi;$('catch').innerHTML=multi?g.cats.map((c,k)=>`<button data-sc="${k}" class="${k?'':'on'}">${esc(c)}</button>`).join(''):'';
@@ -583,20 +598,49 @@ let MX=null,mapP=null,cur=null,rt,useY=!!CFG.yandexKey;
 const CY={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'j','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ъ':'ʼ','ы':'i','ь':'','э':'e','ю':'yu','я':'ya','ў':'oʻ','қ':'q','ғ':'gʻ','ҳ':'h'};
 const tr=t=>String(t||'').replace(/^Узбекистан,\s*/i,'').replace(/(^|,\s*)улица\s+([^,]+)/gi,'$1$2 koʻchasi').replace(/^ул\.\s*/i,'').replace(/махалл[яи]/gi,'mahalla').replace(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g,c=>{const l=c.toLowerCase(),x=CY[l]??c;return c===l?x:x.charAt(0).toUpperCase()+x.slice(1)});
 
-const loadScript=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.async=true;e.onload=ok;e.onerror=()=>no(new Error('script'));document.head.appendChild(e)});
+function loadScript(src){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const fail=()=>{clearTimeout(timer);script.remove();reject(new Error('Map script unavailable'))};
+    const timer=setTimeout(fail,10000);
+    script.src=src;script.async=true;
+    script.onload=()=>{clearTimeout(timer);resolve()};
+    script.onerror=fail;
+    document.head.appendChild(script);
+  });
+}
 function loadMapLib(){
   if(mapP)return mapP;
   mapP=(async()=>{
     if(useY){await loadScript('https://api-maps.yandex.ru/v3/?apikey='+encodeURIComponent(CFG.yandexKey)+'&lang=ru_RU');await Promise.race([ymaps3.ready,new Promise((_,no)=>setTimeout(()=>no(new Error('ymaps')),10000))])}
-    else{const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(l);await loadScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')}
+    else if(!window.maplibregl){
+      const base='https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/';
+      if(!document.querySelector('link[data-maplibre]')){
+        const css=document.createElement('link');css.rel='stylesheet';css.href=base+'maplibre-gl.min.css';css.dataset.maplibre='';document.head.appendChild(css);
+      }
+      await loadScript(base+'maplibre-gl.min.js');
+    }
   })().catch(e=>{mapP=null;throw e});
   return mapP;
 }
-function mkLeaflet(){
-  const m=L.map('mmap',{zoomControl:false}).setView([CFG.lat,CFG.lng],16);
-  const T=CFG.maptilerKey?{u:'https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key='+CFG.maptilerKey,a:'© MapTiler © OpenStreetMap',s:'abc'}:{u:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',a:'© OpenStreetMap',s:'abc'};
-  let terr=0;const tl=L.tileLayer(T.u,{maxZoom:19,subdomains:T.s,attribution:T.a});tl.on('tileerror',()=>{if(++terr===4)$('mpa').textContent='Xarita rasmlari yuklanmadi. Nuqtani belgilab, manzilni qoʻlda yozishingiz mumkin.'});tl.addTo(m);
-  return {center:()=>{const c=m.getCenter();return{lat:c.lat,lng:c.lng}},set:(a,b,z)=>m.setView([a,b],z||17),start:f=>m.on('movestart',f),end:f=>m.on('moveend',f),resize:()=>m.invalidateSize(),zoom:d=>m.setZoom(m.getZoom()+d)};
+async function mkOpenFreeMap(){
+  const map=new maplibregl.Map({
+    container:'mmap',style:'https://tiles.openfreemap.org/styles/liberty',
+    center:[CFG.lng,CFG.lat],zoom:16,maxZoom:19,dragRotate:false,pitchWithRotate:false
+  });
+  map.touchZoomRotate.disableRotation();
+  try{
+    await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(new Error('Map tiles unavailable')),12000);
+      map.once('load',()=>{clearTimeout(timer);resolve()});
+    });
+  }catch(e){map.remove();throw e}
+  return {
+    center:()=>{const {lat,lng}=map.getCenter();return {lat,lng}},
+    set:(lat,lng,zoom=17)=>map.jumpTo({center:[lng,lat],zoom}),
+    start:fn=>map.on('movestart',fn),end:fn=>map.on('moveend',fn),
+    resize:()=>map.resize(),zoom:delta=>map.zoomTo(map.getZoom()+delta)
+  };
 }
 function mkYandex(){
   const{YMap,YMapDefaultSchemeLayer,YMapDefaultFeaturesLayer,YMapListener}=ymaps3;
@@ -669,21 +713,28 @@ function locate(){
     try{LM.init(()=>{if(my!==lt||used)return;if(!LM.isLocationAvailable){toWeb();return}LM.getLocation(l=>{if(my!==lt||used)return;if(l&&l.latitude!=null){used=1;fix(l.latitude,l.longitude,l.horizontal_accuracy||0)}else toWeb()})})}catch(e){toWeb()}
   }else web();
 }
+let openingMap=false;
 async function openMap(){
+  if(openingMap)return;
+  openingMap=true;
+  try{await showMap()}finally{openingMap=false}
+}
+async function showMap(){
   $('mp').hidden=false;fitSheet();
+  if(!MX){$('mpok').disabled=true;setA('Xarita yuklanmoqda...',1)}
   const yFail=e=>{console.error('Yandex xarita yuklanmadi:',e,CSPV);try{fetch('/api/maplog',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({e:String((e&&e.message)||e),csp:CSPV.slice(0,3).join(' | ')})})}catch(x){}useY=false;mapP=null};
   try{await loadMapLib()}catch(e){
-    if(useY){yFail(e);return openMap()}
+    if(useY){yFail(e);return showMap()}
     setA('Xarita yuklanmadi. Manzilni qoʻlda yozing.');return;
   }
   if(!MX){
-    try{MX=useY?mkYandex():mkLeaflet()}catch(e){if(useY){yFail(e);return openMap()}throw e}
+    try{MX=useY?mkYandex():await mkOpenFreeMap()}catch(e){if(useY){yFail(e);return showMap()}mapP=null;setA('Xarita yuklanmadi. Yopib, yana ochib ko\u02bbring.');return}
     MX.start(()=>{$('pin').classList.add('up');$('msg').hidden=true;$('msq').blur();cur=null;$('mpok').disabled=true});MX.end(()=>{$('pin').classList.remove('up');rev()});
     $('zin').onclick=()=>MX.zoom(1);$('zout').onclick=()=>MX.zoom(-1);
     $('mmap').addEventListener('pointerdown',stopLoc,{passive:true});$('locb').onclick=()=>MX&&locate();
   }
   // nuqta boʻlsa — shu nuqta; yozilgan manzil topilgan boʻlsa — oʻsha joy (tekshirish uchun); aks holda mijoz joylashuvi
-  setTimeout(()=>{MX.resize();if(pick)MX.set(pick.lat,pick.lng,17);else if(Q.ok&&Q.src==='addr')MX.set(Q.lat,Q.lng,17);else if(!MX.loc){MX.loc=1;locate()}},80);
+  setTimeout(()=>{if($('mp').hidden)return;MX.resize();if(pick)MX.set(pick.lat,pick.lng,17);else if(Q.ok&&Q.src==='addr')MX.set(Q.lat,Q.lng,17);else if(!MX.loc){MX.loc=1;locate()}},80);
 }
 /* manzil qidirish */
 let sT=0,sSeq=0;
