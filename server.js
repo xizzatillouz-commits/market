@@ -53,7 +53,8 @@ const seedSlides=[
 {id:3,a:1,bg:'r',k:'Yetkazib berish',h:'Buyurtma *eshigingizgacha*',p:'Saytdan buyurtma bering, biz uyingizgacha yetkazib beramiz. Toʻlov naqd.',b:'Buyurtma berish',l:'#menu',i1:'',e:''}];
 const seedGroups=[{n:'Meva va sabzavotlar',i:'',cats:['Mevalar','Sabzavotlar']},{n:'Sut va tuxum',i:'',cats:['Sut mahsulotlari']},{n:'Goʻsht va parranda',i:'',cats:['Goʻsht va parranda']},{n:'Non va shirinliklar',i:'',cats:['Non va qandolat','Shirinliklar']},{n:'Bakaleya',i:'',cats:['Un va yormalar','Yogʻ va ziravorlar']},{n:'Ichimliklar',i:'',cats:['Ichimliklar']},{n:'Uy-roʻzgʻor',i:'',cats:['Uy-roʻzgʻor']}];
 // ---- doʻkon maʼlumotlari (admin paneldan oʻzgartiriladi) va kategoriyalar ----
-const SET_DEF={brandName:'Sevimli Market',brandLogo:'',brandColor:'',theme:'classic',phone:'',address:'Andijon viloyati, Poytugʻ',hours:'08:00 – 22:00',rating:'',telegram:'',instagram:'',lat:40.892109,lng:72.252442,delFirst:5000,delKm:2500,delOn:1,minOn:0,minSum:0,yandexKey:'',yandexGeoKey:'',supTg:'',supPh:''};
+const START_MESSAGE_LIMIT=1000;
+const SET_DEF={startUz:'',startRu:'',brandName:'Sevimli Market',brandLogo:'',brandColor:'',theme:'classic',phone:'',address:'Andijon viloyati, Poytugʻ',hours:'08:00 – 22:00',rating:'',telegram:'',instagram:'',lat:40.892109,lng:72.252442,delFirst:5000,delKm:2500,delOn:1,minOn:0,minSum:0,yandexKey:'',yandexGeoKey:'',supTg:'',supPh:''};
 const urlOk=s=>/^https?:\/\/[^\s<>"']{3,200}$/i.test(String(s||'').trim())?String(s).trim():'';
 const numIn=(v,min,max,d)=>{const x=v===''||v==null?NaN:+v;return Number.isFinite(x)&&x>=min&&x<=max?x:d};
 const tgUrl=v=>{v=cl(v,120);return /^@?[A-Za-z0-9_]{4,32}$/.test(v)?'https://t.me/'+v.replace('@',''):urlOk(v)};
@@ -63,7 +64,7 @@ const brandLogoOk=value=>{
   if (SB && logo.startsWith(SB.u+'/storage/v1/object/public/'+SB.b+'/') && urlOk(logo)) return logo;
   return '';
 };
-const cleanSettings=s=>{s=s||{};return{brandName:cl(s.brandName,80)||SET_DEF.brandName,brandLogo:brandLogoOk(s.brandLogo),brandColor:/^#[a-f0-9]{6}$/i.test(s.brandColor)?s.brandColor:"",theme:['retail','compact','boutique','modern'].includes(s.theme)?s.theme:'classic',supTg:tgUrl(s.supTg),supPh:cl(s.supPh,30),phone:cl(s.phone,30)||SET_DEF.phone,address:cl(s.address,200)||SET_DEF.address,hours:cl(s.hours,40)||SET_DEF.hours,rating:cl(s.rating,60),telegram:urlOk(s.telegram),instagram:urlOk(s.instagram),yandexKey:cl(s.yandexKey,80).replace(/[^\w-]/g,''),yandexGeoKey:cl(s.yandexGeoKey,80).replace(/[^\w-]/g,''),lat:numIn(s.lat,-90,90,SET_DEF.lat),lng:numIn(s.lng,-180,180,SET_DEF.lng),delFirst:Math.round(numIn(s.delFirst,0,1e6,SET_DEF.delFirst)),delKm:Math.round(numIn(s.delKm,0,1e6,SET_DEF.delKm)),delOn:s.delOn===undefined?SET_DEF.delOn:(s.delOn&&s.delOn!=='0'?1:0),minOn:s.minOn&&s.minOn!=='0'?1:0,minSum:Math.round(numIn(s.minSum,0,1e9,0))}};
+const cleanSettings=s=>{s=s||{};return{startUz:cl(s.startUz,START_MESSAGE_LIMIT),startRu:cl(s.startRu,START_MESSAGE_LIMIT),brandName:cl(s.brandName,80)||SET_DEF.brandName,brandLogo:brandLogoOk(s.brandLogo),brandColor:/^#[a-f0-9]{6}$/i.test(s.brandColor)?s.brandColor:"",theme:['retail','compact','boutique','modern'].includes(s.theme)?s.theme:'classic',supTg:tgUrl(s.supTg),supPh:cl(s.supPh,30),phone:cl(s.phone,30)||SET_DEF.phone,address:cl(s.address,200)||SET_DEF.address,hours:cl(s.hours,40)||SET_DEF.hours,rating:cl(s.rating,60),telegram:urlOk(s.telegram),instagram:urlOk(s.instagram),yandexKey:cl(s.yandexKey,80).replace(/[^\w-]/g,''),yandexGeoKey:cl(s.yandexGeoKey,80).replace(/[^\w-]/g,''),lat:numIn(s.lat,-90,90,SET_DEF.lat),lng:numIn(s.lng,-180,180,SET_DEF.lng),delFirst:Math.round(numIn(s.delFirst,0,1e6,SET_DEF.delFirst)),delKm:Math.round(numIn(s.delKm,0,1e6,SET_DEF.delKm)),delOn:s.delOn===undefined?SET_DEF.delOn:(s.delOn&&s.delOn!=='0'?1:0),minOn:s.minOn&&s.minOn!=='0'?1:0,minSum:Math.round(numIn(s.minSum,0,1e9,0))}};
 const cleanCats=a=>[...new Set((Array.isArray(a)?a:[]).map(x=>cl(x,30)).filter(Boolean))].slice(0,30);
 let db={menu:seedMenu,cats:cleanCats(seedMenu.map(m=>m.c)),settings:{},orders:[],slides:seedSlides,groups:seedGroups,printers:[],catimg:{},users:{},stats:{},lastId:1000};
 const cfgFull=()=>({...SET_DEF,...db.settings});
@@ -422,6 +423,15 @@ async function onCb(cq){
   await answer(cq.id,res.msg,false);
   await after(o,m[2]);
 }
+function startGreeting(f,lg,settings){
+  const first=cl(f.first_name||f.username||'doʻstim',40);
+  const custom=lg==='ru'?settings.startRu:settings.startUz;
+  if(custom)return h(custom.replaceAll('{ism}',()=>first));
+  const brand=h(settings.brandName);
+  return lg==='ru'
+    ?`<blockquote>Здравствуйте, ${h(first)}! Добро пожаловать в бот ${brand}!</blockquote>`
+    :`<blockquote>Assalomu alaykum, ${h(first)}! ${brand} botiga xush kelibsiz!</blockquote>`;
+}
 async function onUpdate(u){
   if(u.callback_query)return onCb(u.callback_query);
   const m=u.message;if(!m||!m.text)return;const cmd=m.text.split(/[\s@]/)[0];
@@ -436,8 +446,7 @@ async function onUpdate(u){
   }
   if(cmd==='/start'&&m.chat.type==='private'){
     const f=m.from||{};if(f.id){try{const x=touchUser(f);if(x.bl){delete x.bl;saveUser(x)}}catch(e){}}
-    const first=h(cl(f.first_name||f.username||'doʻstim',40)),lg=lgOf(f.id);
-    const text=lg==='ru'?`<blockquote>Здравствуйте, ${first}! Добро пожаловать в бот Sevimli Market!</blockquote>`:`<blockquote>Assalomu alaykum, ${first}! Sevimli Market botiga xush kelibsiz!</blockquote>`;
+    const lg=lgOf(f.id),text=startGreeting(f,lg,cfgFull());
     menuBtn(m.chat.id,lg,f.id);
     return tgCall('sendMessage',{chat_id:m.chat.id,parse_mode:'HTML',text,reply_markup:rk(lg,f.id)}).catch(()=>{});
   }
